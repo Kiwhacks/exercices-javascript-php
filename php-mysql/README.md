@@ -33,10 +33,11 @@ Dans PowerShell, pour importer le fichier, lancez `mysql -u root -p -e "source b
 
 ## Pendant le cours
 
-- Diapo 8 : exécutez la requête dans lecture-8.sql avec votre outil MySQL.
-- Diapos 13 à 17 : lisez connexion.php et index.php, puis rechargez la page.
-- Diapo 18 : dans un second terminal configuré avec les mêmes variables, lancez `php ajout-18.php` et notez l’identifiant affiché.
-- Diapo 19 : lancez `php modification-19.php ID` en remplaçant ID par cet identifiant.
-- Diapo 20 : lancez `php suppression-20.php ID` avec le même identifiant.
+La manipulation commence à la diapo 21. Les numéros des fichiers renvoient à la diapo qui explique chaque requête. Gardez ce guide ouvert jusqu’à la fin du projet.
+
+1. **Lire le catalogue.** Dans votre client MySQL, sélectionnez la base avec `USE classe;`, puis lancez la requête de `lecture-8.sql`. Vous devez obtenir HTML et PHP. Dans le navigateur, ouvrez http://localhost:8000/index.php. La page affiche HTML avec deux places et PHP avec une place. CSS est complet et reste dans la base.
+2. **Ajouter Photo.** Laissez le serveur PHP actif. Dans un second terminal ouvert dans le dossier `php-mysql`, définissez à nouveau `DB_USER` et `DB_PASS` comme indiqué ci-dessus. Lancez `php ajout-18.php` une seule fois et notez le numéro affiché. Rechargez la page : Photo apparaît avec trois places.
+3. **Modifier Photo.** Lancez `php modification-19.php ID` en remplaçant `ID` par le numéro noté. Rechargez la page : Photo a maintenant deux places. Les autres ateliers gardent leur disponibilité.
+4. **Annuler Photo.** Lancez `php suppression-20.php ID` avec le même numéro. Rechargez la page : le catalogue affiche de nouveau HTML et PHP. Pour vérifier ce qui reste dans la base, exécutez `SELECT id, titre, places FROM ateliers ORDER BY id;` dans votre client MySQL. CSS y figure toujours avec zéro place.
 
 Utilisez uniquement une base d’essai. Les scripts de modification et suppression utilisent une requête préparée et visent l’identifiant fourni.
