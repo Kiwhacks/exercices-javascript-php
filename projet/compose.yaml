@@ -1,0 +1,21 @@
+services:
+  mysql:
+    image: mysql:8.4
+    ports:
+      - "127.0.0.1:3307:3306"
+    environment:
+      MYSQL_DATABASE: classe
+      MYSQL_USER: classe
+      MYSQL_PASSWORD: DemoClasse42!
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - donnees:/var/lib/mysql
+      - ./base.sql:/docker-entrypoint-initdb.d/base.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql -h127.0.0.1 -uclasse classe -e 'SELECT id FROM projet_ateliers LIMIT 1'"]
+      interval: 3s
+      timeout: 3s
+      retries: 60
+
+volumes:
+  donnees:

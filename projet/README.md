@@ -2,6 +2,30 @@
 
 Choisissez JavaScript, PHP ou Python, saisissez votre prénom et réservez une place. Une fois inscrit, vous pouvez corriger votre prénom ou annuler. Chaque navigateur gère ses réservations grâce à sa session PHP. Les inscriptions sont enregistrées dans MySQL. Si la session est perdue, elles restent en base mais ce navigateur ne peut plus les gérer.
 
+## Démarrage avec Docker (diapo 34)
+
+Ouvrez Docker Desktop ou démarrez le moteur Docker. Depuis ce dossier `projet`, lancez `docker compose up -d --wait`. Compose prépare MySQL sur le port 3307 et importe les ateliers à la première utilisation. Le volume conserve ensuite les réservations.
+
+Dans le même dossier, démarrez PHP avec l’extension pdo_mysql :
+
+**PowerShell**
+```powershell
+$env:DB_PORT = '3307'
+$env:DB_USER = 'classe'
+$env:DB_PASS = 'DemoClasse42!'
+php -S localhost:8001
+```
+
+**macOS ou Linux**
+```sh
+export DB_PORT='3307'
+export DB_USER='classe'
+export DB_PASS='DemoClasse42!'
+php -S localhost:8001
+```
+
+Ouvrez http://localhost:8001. Pour terminer, arrêtez PHP avec Ctrl+C puis tapez `docker compose stop`.
+
 ## Démarrer en local
 
 Il faut PHP avec pdo_mysql et un serveur MySQL. Ouvrez un terminal dans le dossier `projet`. Avec la base locale `classe` du cours, importez le fichier SQL avec un compte qui peut créer les tables :
